@@ -54,9 +54,9 @@
     mode: "644"
 
 - name: Copying over borg password
-  ansible.builtin.copy:
-    dest: /etc/borgmatic/env_vars
-    content: "BORG_PASSPHRASE={{ borgmatic_borg_password }}\n"
+  ansible.builtin.lineinfile:
+    path: /etc/borgmatic/env_vars
+    line: "BORG_PASSPHRASE={{ borgmatic_borg_password }}\n"
     mode: "600"
   when: borgmatic_borg_password is defined
 
@@ -67,7 +67,7 @@
       --x5c-cert {{ borgmatic_x509_dir }}/fullchain.pem --x5c-key {{ borgmatic_x509_dir }}/privkey.pem
       --no-agent --force --insecure --no-password
   register: ssh_user_cert
-  changed_when: true
+  changed_when: false  # This doesn't really make any config changes
   failed_when: ssh_user_cert.rc != 0 and not borgmatic_allow_failures
   when: 'borgmatic_obtain_ssh_user_cert and ":" in borgmatic_backup_destination'
 
