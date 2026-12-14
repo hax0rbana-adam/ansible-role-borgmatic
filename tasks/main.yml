@@ -56,7 +56,7 @@
 - name: Copying over borg password
   ansible.builtin.lineinfile:
     path: /etc/borgmatic/env_vars
-    line: "BORG_PASSPHRASE={{ borgmatic_borg_password }}\n"
+    line: "BORG_PASSPHRASE={{ borgmatic_borg_password }}"
     mode: "600"
   when: borgmatic_borg_password is defined
 
